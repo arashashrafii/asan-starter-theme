@@ -1,0 +1,17 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+public-demo/
+public/releases/
+
+# Hugo Generated Files
+.hugo_build.lock
+resources/
+
+# Environment & OS Files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log
+*.zip

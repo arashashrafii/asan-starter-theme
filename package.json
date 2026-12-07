@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Atelier — Hugo theme source for Asan Studio migrated to Express + EJS",
+  "description": "AsanStarter — Official bilingual Starter Hugo theme for Asan Studio (Contract v1)",
   "scripts": {
     "dev": "tsx server.ts",
     "build": "tsc",
