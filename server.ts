@@ -118,8 +118,8 @@ async function renderNotFound(
   return res.status(404).type("html").send(html);
 }
 
-const port = Number(process.env.PORT) || 3000;
-const host = process.env.HOST || "0.0.0.0";
+const port = 3000;
+const host = "0.0.0.0";
 
 app.listen(port, host, () => {
   console.log(`AsanStarter server listening on http://${host}:${port}`);

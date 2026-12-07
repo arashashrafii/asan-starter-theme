@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "asan-theme-atelier",
+      "name": "asan-starter-theme",
       "dependencies": {
         "@types/ejs": "^3.1.5",
         "@types/express": "^5.0.6",

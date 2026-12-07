@@ -1,8 +1,8 @@
 name = "AsanStarter"
 license = "MIT"
-licenselink = "https://github.com/arashashrafii/asan-theme-atelier/blob/main/LICENSE"
+licenselink = "https://github.com/arashashrafii/asan-starter-theme/blob/main/LICENSE"
 description = "Official default Starter Hugo theme for Asan Studio implementing Studio Theme Contract v1."
-homepage = "https://github.com/arashashrafii/asan-theme-atelier"
+homepage = "https://github.com/arashashrafii/asan-starter-theme"
 tags = ["starter", "portfolio", "rtl", "minimal", "asan-studio"]
 features = ["studio-contract-v1", "offline-fonts", "rtl-ltr", "collections"]
 min_version = "0.120.0"

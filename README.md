@@ -4,7 +4,7 @@
 
 Official bilingual (**English / Persian**) Starter and default [Hugo](https://gohugo.io/) theme for **Asan Studio**, implementing **[Studio Theme Contract v1](https://github.com/arashashrafii/asan-studio-v2/blob/main/docs/THEME_CONTRACT_V1.md)** and following the standard **[Hugo Directory Structure](https://gohugo.io/getting-started/directory-structure/)**.
 
-- **Repository**: https://github.com/arashashrafii/asan-theme-atelier
+- **Repository**: https://github.com/arashashrafii/asan-starter-theme
 - **Theme Contract**: https://github.com/arashashrafii/asan-studio-v2/blob/main/docs/THEME_CONTRACT_V1.md
 - **Hugo Directory Spec**: https://gohugo.io/getting-started/directory-structure/
 - **License**: MIT — Copyright (c) 2026 Arash Ashrafi. See [LICENSE](LICENSE).
