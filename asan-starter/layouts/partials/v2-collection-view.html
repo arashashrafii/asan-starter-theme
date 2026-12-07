@@ -1,0 +1,68 @@
+{{- $isFa := eq ((partialCached "studio-data.html" .).site.language | default "en") "fa" -}}
+{{- if .selectedItem -}}
+  {{- $item := .selectedItem -}}
+  <article class="v2-collection-view v2-embedded-item">
+    <div class="v2-collection-heading">
+      <h2>{{ $item.title }}</h2>
+      <a href="{{ $item.href }}"><span>{{ if $isFa }}مشاهدهٔ جزئیات{{ else }}View details{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    {{- if $item.coverImage -}}
+      <img class="item-cover" src="{{ $item.coverImage.src }}" alt="{{ $item.coverImage.alt }}"/>
+    {{- end -}}
+    {{- if $item.manualDescription -}}
+      <p class="muted">{{ $item.manualDescription }}</p>
+    {{- end -}}
+    {{- range $item.fields -}}
+      {{- if eq .kind "richText" -}}
+        {{- partial "v2-rich-text.html" .document -}}
+      {{- else if eq .kind "gallery" -}}
+        <section class="{{ .sectionClass }}">
+          {{- range .images -}}
+            <figure>
+              <img src="{{ .src }}" alt="{{ .alt }}"/>
+              {{- with .title -}}<figcaption>{{ . }}</figcaption>{{- end -}}
+            </figure>
+          {{- end -}}
+        </section>
+      {{- else if eq .kind "category" -}}
+        <p class="category-list"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span>{{ .joinedNames }}</span></p>
+      {{- else if eq .kind "link" -}}
+        <p><a href="{{ .href }}">{{ .label }}</a></p>
+      {{- else if eq .kind "date" -}}
+        <time class="item-date"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>{{ .value }}</span></time>
+      {{- else if eq .kind "plain" -}}
+        <p class="prose">{{ .value }}</p>
+      {{- end -}}
+    {{- end -}}
+  </article>
+{{- else if .hasCollection -}}
+  <section class="v2-collection-view v2-view-{{ .listLayout }}">
+    <div class="v2-collection-heading">
+      <h2>{{ .collectionName }}</h2>
+      <a href="/{{ .collectionSlug }}/"><span>{{ if $isFa }}مشاهدهٔ همه{{ else }}View all{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    {{- if .cards -}}
+      <div class="v2-collection-items v2-view-{{ .listLayout }} v2-kind-{{ .kind }}">
+        {{- range .cards -}}
+          <a class="v2-item-card" href="{{ .href }}">
+            {{- if .image -}}
+              <div class="v2-item-media">
+                <img src="{{ .image.src }}" alt="{{ .image.alt }}"/>
+              </div>
+            {{- end -}}
+            <div class="v2-item-body">
+              {{- with .title -}}<h3>{{ . }}</h3>{{- end -}}
+              {{- if .showExcerpt -}}<p>{{ .excerpt }}</p>{{- end -}}
+              <div class="v2-item-meta">
+                {{- with .date -}}<time><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>{{ . }}</span></time>{{- else -}}<span></span>{{- end -}}
+                <span class="v2-item-cta"><span>{{ if $isFa }}مشاهده{{ else }}Read more{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+              </div>
+            </div>
+          </a>
+        {{- end -}}
+      </div>
+    {{- else -}}
+      <p class="muted">{{ if $isFa }}هنوز موردی برای نمایش وجود ندارد.{{ else }}No items available yet.{{ end }}</p>
+    {{- end -}}
+  </section>
+{{- end -}}

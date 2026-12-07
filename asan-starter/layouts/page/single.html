@@ -1,0 +1,31 @@
+{{- define "main" -}}
+{{- $studio := partialCached "studio-data.html" . -}}
+{{- $isFa := eq ($studio.site.language | default "en") "fa" -}}
+{{- $homeHref := "/" -}}
+{{- if eq .Site.Params.studioSampleLang "fa" -}}{{- $homeHref = "/fa/" -}}{{- end -}}
+{{- $homeTitle := cond $isFa "خانه" "Home" -}}
+{{- if and $studio.nav $studio.nav.homeTitle -}}{{- $homeTitle = $studio.nav.homeTitle -}}{{- end -}}
+{{- $route := index $studio.routes .Params.routeKey -}}
+<nav class="breadcrumb" aria-label="{{ if $isFa }}مسیر صفحه{{ else }}Breadcrumb{{ end }}">
+  <a href="{{ $homeHref }}"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>{{ $homeTitle }}</span></a>
+  <span class="sep" aria-hidden="true"><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+  <span aria-current="page">{{ if $route }}{{ $route.pageTitle }}{{ else }}{{ .Title }}{{ end }}</span>
+</nav>
+{{- if $route -}}
+<header class="page-header">
+  <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>{{ if $isFa }}صفحه{{ else }}PAGE{{ end }}</span></span>
+  <h1>{{ $route.pageTitle }}</h1>
+  {{- if $route.hasManualDescription -}}
+    <p class="muted">{{ $route.manualDescription }}</p>
+  {{- end -}}
+</header>
+{{- partial "v2-page-blocks.html" $route.blocks -}}
+{{- else -}}
+<header class="page-header">
+  <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>{{ if $isFa }}صفحه{{ else }}PAGE{{ end }}</span></span>
+  <h1>{{ .Title }}</h1>
+  {{- with .Description -}}<p class="muted">{{ . }}</p>{{- end -}}
+</header>
+<div class="prose">{{ .Content }}</div>
+{{- end -}}
+{{- end -}}

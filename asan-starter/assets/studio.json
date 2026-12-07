@@ -1,0 +1,358 @@
+{
+  "site": {
+    "name": "AsanStarter",
+    "tagline": "Official bilingual starter theme for Asan Studio with offline assets and dark mode",
+    "email": "hello@asanstarter.example",
+    "phone": "+98 21 0000 0000",
+    "language": "en",
+    "direction": "ltr",
+    "logo": "/images/logo.svg",
+    "favicon": "/favicon.svg"
+  },
+  "tokens": {
+    "background": "#f5f2eb",
+    "foreground": "#272b27",
+    "accent": "#9b4937"
+  },
+  "year": 2026,
+  "nav": {
+    "homeTitle": "Home",
+    "pages": [
+      {
+        "slug": "about",
+        "title": "About"
+      },
+      {
+        "slug": "projects",
+        "title": "Projects"
+      },
+      {
+        "slug": "contact",
+        "title": "Contact"
+      }
+    ]
+  },
+  "routes": {
+    "/": {
+      "title": "AsanStarter",
+      "description": "Official bilingual starter theme for Asan Studio with offline assets and dark mode",
+      "hasHomePage": false,
+      "heroTitle": "Official Starter Theme for Fast, Offline-Ready Sites",
+      "fallbackCollection": {
+        "type": "collectionView",
+        "hasCollection": true,
+        "collectionName": "Sample Projects",
+        "collectionSlug": "projects",
+        "listLayout": "grid",
+        "kind": "content",
+        "cards": [
+          {
+            "index": 0,
+            "title": "Page Structure & Blocks",
+            "date": "2026",
+            "excerpt": "Sample layout with editorial typography, featured imagery, and clean spacing.",
+            "showExcerpt": true,
+            "href": "/projects/page-structure/",
+            "image": {
+              "src": "/images/sample-1.jpg",
+              "alt": "Sample 1 — Page Structure & Blocks"
+            }
+          },
+          {
+            "index": 1,
+            "title": "Collections & Filtering",
+            "date": "2026",
+            "excerpt": "Grid, list, and masonry layouts with category filters and pagination.",
+            "showExcerpt": true,
+            "href": "/projects/collection-layout/",
+            "image": {
+              "src": "/images/sample-2.jpg",
+              "alt": "Sample 2 — Collections & Filtering"
+            }
+          },
+          {
+            "index": 2,
+            "title": "Fully Offline Bundle",
+            "date": "2026",
+            "excerpt": "Local fonts, site icon, logo mark, and sample graphics with zero CDN requests.",
+            "showExcerpt": true,
+            "href": "/projects/offline-assets/",
+            "image": {
+              "src": "/images/sample-3.jpg",
+              "alt": "Sample 3 — Fully Offline Bundle"
+            }
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "title": "About",
+      "description": "Introduction to AsanStarter v1.0.0 and its core starter capabilities",
+      "pageTitle": "About This Starter Site",
+      "hasManualDescription": true,
+      "manualDescription": "This page demonstrates rich text blocks, media alignment, and bilingual RTL/LTR & light/dark support in AsanStarter.",
+      "blocks": [
+        {
+          "type": "image",
+          "align": "center",
+          "size": "medium",
+          "media": {
+            "src": "/images/sample-hero.jpg",
+            "alt": "AsanStarter clean editorial layout overview",
+            "title": "Offline sample illustration — ready to be replaced with your site media"
+          }
+        },
+        {
+          "type": "richText",
+          "document": {
+            "blocks": [
+              {
+                "type": "heading",
+                "level": 2,
+                "align": "start",
+                "size": "normal",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Built for Studio Theme Contract v1",
+                    "size": "normal"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "align": "start",
+                "size": "normal",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "AsanStarter v1.0.0 supports every part of ",
+                    "size": "normal"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Studio Theme Contract v1",
+                    "size": "normal",
+                    "isBold": true
+                  },
+                  {
+                    "type": "text",
+                    "text": ": pages, collections, item detail routes, site name, logo, favicon, bilingual FA/EN layouts, and light/dark tokens.",
+                    "size": "normal"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "/contact/": {
+      "title": "Contact",
+      "description": "Sample contact page with studio email and communication details",
+      "pageTitle": "Contact",
+      "hasManualDescription": true,
+      "manualDescription": "Use this page as a starting point for inquiries and studio contact information.",
+      "blocks": [
+        {
+          "type": "richText",
+          "document": {
+            "blocks": [
+              {
+                "type": "paragraph",
+                "align": "start",
+                "size": "normal",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Reach out anytime via ",
+                    "size": "normal"
+                  },
+                  {
+                    "type": "text",
+                    "text": "hello@asanstarter.example",
+                    "size": "normal",
+                    "isBold": true
+                  },
+                  {
+                    "type": "text",
+                    "text": " or the phone number listed in the footer.",
+                    "size": "normal"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "/projects/": {
+      "title": "Projects",
+      "description": "Sample collection showcasing AsanStarter layouts and categories",
+      "isMissingProjectsFallback": false,
+      "eyebrow": "COLLECTION",
+      "heading": "Sample Projects",
+      "listing": {
+        "kind": "content",
+        "listLayout": "grid",
+        "loading": "show-more",
+        "pageSize": 6,
+        "showMore": false,
+        "showPagination": false,
+        "categoryFilter": {
+          "ariaLabel": "Filter sample projects by category",
+          "categories": [
+            {
+              "id": "layout",
+              "name": "Layout"
+            },
+            {
+              "id": "tokens",
+              "name": "Tokens & Typography"
+            }
+          ]
+        },
+        "cards": [
+          {
+            "index": 0,
+            "title": "Page Structure & Blocks",
+            "date": "2026",
+            "excerpt": "Sample layout with editorial typography, featured imagery, and clean spacing.",
+            "showExcerpt": true,
+            "href": "/projects/page-structure/",
+            "image": {
+              "src": "/images/sample-1.jpg",
+              "alt": "Sample 1 — Page Structure & Blocks"
+            },
+            "eagerLoading": true,
+            "categoriesAttr": "layout"
+          },
+          {
+            "index": 1,
+            "title": "Collections & Filtering",
+            "date": "2026",
+            "excerpt": "Grid, list, and masonry layouts with category filters and pagination.",
+            "showExcerpt": true,
+            "href": "/projects/collection-layout/",
+            "image": {
+              "src": "/images/sample-2.jpg",
+              "alt": "Sample 2 — Collections & Filtering"
+            },
+            "eagerLoading": true,
+            "categoriesAttr": "layout|tokens"
+          },
+          {
+            "index": 2,
+            "title": "Fully Offline Bundle",
+            "date": "2026",
+            "excerpt": "Local fonts, site icon, logo mark, and sample graphics with zero CDN requests.",
+            "showExcerpt": true,
+            "href": "/projects/offline-assets/",
+            "image": {
+              "src": "/images/sample-3.jpg",
+              "alt": "Sample 3 — Fully Offline Bundle"
+            },
+            "eagerLoading": false,
+            "categoriesAttr": "tokens"
+          }
+        ]
+      }
+    },
+    "/projects/page-structure/": {
+      "title": "Page Structure & Blocks",
+      "description": "Sample layout with editorial typography, featured imagery, and clean spacing.",
+      "eyebrow": "Sample Projects",
+      "showH1": true,
+      "heading": "Page Structure & Blocks",
+      "isGallery": false,
+      "coverImage": {
+        "src": "/images/sample-1.jpg",
+        "alt": "Sample 1 — Page Structure & Blocks"
+      },
+      "manualDescription": "Sample layout with editorial typography, featured imagery, and clean spacing.",
+      "fields": [
+        {
+          "kind": "category",
+          "joinedNames": "Layout"
+        },
+        {
+          "kind": "date",
+          "value": "2026"
+        },
+        {
+          "kind": "plain",
+          "value": "This item demonstrates how headings, descriptions, cover images, categories, and body copy are rendered cleanly from the Asan Studio contract."
+        },
+        {
+          "kind": "link",
+          "href": "/projects/",
+          "label": "Back to Sample Projects"
+        }
+      ]
+    },
+    "/projects/collection-layout/": {
+      "title": "Collections & Filtering",
+      "description": "Grid, list, and masonry layouts with category filters and pagination.",
+      "eyebrow": "Sample Projects",
+      "showH1": true,
+      "heading": "Collections & Filtering",
+      "isGallery": false,
+      "coverImage": {
+        "src": "/images/sample-2.jpg",
+        "alt": "Sample 2 — Collections & Filtering"
+      },
+      "manualDescription": "Grid, list, and masonry layouts with category filters and pagination.",
+      "fields": [
+        {
+          "kind": "category",
+          "joinedNames": "Layout · Tokens & Typography"
+        },
+        {
+          "kind": "date",
+          "value": "2026"
+        },
+        {
+          "kind": "plain",
+          "value": "Grid, list, and masonry views switch automatically from your collection settings with zero template edits."
+        },
+        {
+          "kind": "link",
+          "href": "/projects/",
+          "label": "Back to Sample Projects"
+        }
+      ]
+    },
+    "/projects/offline-assets/": {
+      "title": "Fully Offline Bundle",
+      "description": "Local fonts, site icon, logo mark, and sample graphics with zero CDN requests.",
+      "eyebrow": "Sample Projects",
+      "showH1": true,
+      "heading": "Fully Offline Bundle",
+      "isGallery": false,
+      "coverImage": {
+        "src": "/images/sample-3.jpg",
+        "alt": "Sample 3 — Fully Offline Bundle"
+      },
+      "manualDescription": "Local fonts, site icon, logo mark, and sample graphics with zero CDN requests.",
+      "fields": [
+        {
+          "kind": "category",
+          "joinedNames": "Tokens & Typography"
+        },
+        {
+          "kind": "date",
+          "value": "2026"
+        },
+        {
+          "kind": "plain",
+          "value": "All fonts, SVG illustrations, favicon files, and dark/light CSS variables are bundled directly in the theme package for completely offline previews and ZIP exports."
+        },
+        {
+          "kind": "link",
+          "href": "/projects/",
+          "label": "Back to Sample Projects"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{{- define "main" -}}
+{{- $studio := partialCached "studio-data.html" . -}}
+{{- $isFa := eq ($studio.site.language | default "en") "fa" -}}
+{{- $homeHref := "/" -}}
+{{- if eq .Site.Params.studioSampleLang "fa" -}}{{- $homeHref = "/fa/" -}}{{- end -}}
+{{- $homeTitle := cond $isFa "خانه" "Home" -}}
+{{- if and $studio.nav $studio.nav.homeTitle -}}{{- $homeTitle = $studio.nav.homeTitle -}}{{- end -}}
+{{- $route := index $studio.routes .Params.routeKey -}}
+<nav class="breadcrumb" aria-label="{{ if $isFa }}مسیر صفحه{{ else }}Breadcrumb{{ end }}">
+  <a href="{{ $homeHref }}"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>{{ $homeTitle }}</span></a>
+  <span class="sep" aria-hidden="true"><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+  <span aria-current="page">{{ if $route }}{{ $route.heading }}{{ else }}{{ .Title }}{{ end }}</span>
+</nav>
+{{- if $route -}}
+  {{- if $route.isMissingProjectsFallback -}}
+    <header class="page-header">
+      <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>{{ $studio.site.name }} · PORTFOLIO</span></span>
+      <h1>{{ $route.heading }}</h1>
+      <p class="muted">{{ if $isFa }}هنوز موردی منتشر نشده است.{{ else }}No items have been published yet.{{ end }}</p>
+    </header>
+  {{- else -}}
+    <header class="page-header">
+      <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>{{ $route.eyebrow }}</span></span>
+      <h1>{{ $route.heading }}</h1>
+      {{- with $route.description -}}<p class="muted">{{ . }}</p>{{- end -}}
+    </header>
+    {{- partial "v2-collection-listing.html" (dict "listing" $route.listing "isFa" $isFa) -}}
+  {{- end -}}
+{{- else -}}
+  <header class="page-header">
+    <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>COLLECTION</span></span>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+{{- end -}}
+{{- end -}}

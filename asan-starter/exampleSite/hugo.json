@@ -1,0 +1,29 @@
+{
+  "baseURL": "/",
+  "title": "AsanStarter",
+  "theme": "asan-starter",
+  "defaultContentLanguage": "en",
+  "defaultContentLanguageInSubdir": false,
+  "disableKinds": ["taxonomy", "term", "RSS", "sitemap", "404"],
+  "enableRobotsTXT": false,
+  "languages": {
+    "en": {
+      "languageName": "English",
+      "languageCode": "en",
+      "contentDir": "content/en",
+      "weight": 1,
+      "params": {
+        "studioSampleLang": "en"
+      }
+    },
+    "fa": {
+      "languageName": "فارسی",
+      "languageCode": "fa",
+      "contentDir": "content/fa",
+      "weight": 2,
+      "params": {
+        "studioSampleLang": "fa"
+      }
+    }
+  }
+}

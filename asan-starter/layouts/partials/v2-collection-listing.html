@@ -1,0 +1,94 @@
+{{- $ctx := . -}}
+{{- $isFa := eq ((partialCached "studio-data.html" .).site.language | default "en") "fa" -}}
+{{- $listing := $ctx -}}
+{{- if isset $ctx "listing" -}}
+  {{- $listing = $ctx.listing -}}
+  {{- $isFa = $ctx.isFa -}}
+{{- end -}}
+{{- with $listing -}}
+{{- if .categoryFilter -}}
+  <nav class="category-filters" aria-label="{{ .categoryFilter.ariaLabel }}">
+    <span class="filter-label"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>{{ if $isFa }}دسته:{{ else }}Filter:{{ end }}</span></span>
+    <button type="button" class="active" aria-pressed="true" data-v2-filter="all">{{ if $isFa }}همه{{ else }}All{{ end }}</button>
+    {{- range .categoryFilter.categories -}}
+      <button type="button" aria-pressed="false" data-v2-filter="{{ .id }}">{{ .name }}</button>
+    {{- end -}}
+  </nav>
+{{- end -}}
+{{- if .cards -}}
+  <div class="v2-collection-items v2-view-{{ .listLayout }} v2-kind-{{ .kind }}" id="v2-collection-items" data-loading="{{ .loading }}" data-page-size="{{ .pageSize }}">
+    {{- range .cards -}}
+      <a class="v2-item-card" data-v2-categories="{{ .categoriesAttr }}" data-v2-index="{{ .index }}" href="{{ .href }}">
+        {{- if .image -}}
+          <div class="v2-item-media">
+            <img src="{{ .image.src }}" alt="{{ .image.alt }}" loading="{{ if .eagerLoading }}eager{{ else }}lazy{{ end }}"/>
+          </div>
+        {{- end -}}
+        <div class="v2-item-body">
+          {{- with .title -}}<h2>{{ . }}</h2>{{- end -}}
+          {{- if .showExcerpt -}}<p>{{ .excerpt }}</p>{{- end -}}
+          <div class="v2-item-meta">
+            {{- with .date -}}<time><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>{{ . }}</span></time>{{- else -}}<span></span>{{- end -}}
+            <span class="v2-item-cta"><span>{{ if $isFa }}مشاهده{{ else }}Read more{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </div>
+        </div>
+      </a>
+    {{- end -}}
+  </div>
+  {{- if .showPagination -}}
+    <nav class="v2-pagination" aria-label="{{ if $isFa }}صفحه‌های مجموعه{{ else }}Collection pages{{ end }}">
+      {{- if .pagination.hasPrev -}}<a rel="prev" href="{{ .pagination.prevHref }}"><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>{{ if $isFa }}صفحهٔ قبل{{ else }}Previous{{ end }}</span></a>{{- end -}}
+      <span>{{ if $isFa }}صفحهٔ {{ .pagination.pageFa }} از {{ .pagination.totalPagesFa }}{{ else }}Page {{ .pagination.page }} of {{ .pagination.totalPages }}{{ end }}</span>
+      {{- if .pagination.hasNext -}}<a rel="next" href="{{ .pagination.nextHref }}"><span>{{ if $isFa }}صفحهٔ بعد{{ else }}Next{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>{{- end -}}
+    </nav>
+  {{- end -}}
+  {{- if .showMore -}}
+    <button class="v2-show-more" type="button"><span>{{ if $isFa }}نمایش موارد بیشتر{{ else }}Show more{{ end }}</span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+  {{- end -}}
+{{- else -}}
+  <p class="muted">{{ if $isFa }}هنوز موردی برای نمایش نیست.{{ else }}No items to display yet.{{ end }}</p>
+{{- end -}}
+{{- end -}}
+<script>
+  (function () {
+    var list = document.querySelector('#v2-collection-items');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#v2-collection-items [data-v2-index]'));
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-v2-filter]'));
+    var showMoreButton = document.querySelector('.v2-show-more');
+    if (list) {
+      var loading = list.dataset.loading;
+      var pageSize = Number(list.dataset.pageSize || '12');
+      var visible = pageSize;
+      var filter = 'all';
+      var render = function () {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var tags = card.dataset.v2Categories ? card.dataset.v2Categories.split('|') : [];
+          var matches = filter === 'all' || tags.indexOf(filter) !== -1;
+          var withinRange = loading !== 'show-more' || shown < visible;
+          card.hidden = !matches || !withinRange;
+          if (matches) shown += 1;
+        });
+        if (showMoreButton) {
+          showMoreButton.hidden = cards.filter(function (card) { return !card.hidden; }).length >= shown;
+        }
+      };
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          filter = button.dataset.v2Filter || 'all';
+          visible = pageSize;
+          filterButtons.forEach(function (option) {
+            var selected = option === button;
+            option.classList.toggle('active', selected);
+            option.setAttribute('aria-pressed', String(selected));
+          });
+          render();
+        });
+      });
+      if (showMoreButton) {
+        showMoreButton.addEventListener('click', function () { visible += pageSize; render(); });
+      }
+      render();
+    }
+  })();
+</script>

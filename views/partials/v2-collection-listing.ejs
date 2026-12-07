@@ -1,0 +1,87 @@
+<% if (listing) { %>
+<% if (listing.categoryFilter) { %>
+  <nav class="category-filters" aria-label="<%= listing.categoryFilter.ariaLabel %>">
+    <span class="filter-label"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span><%= isFa ? 'دسته:' : 'Filter:' %></span></span>
+    <button type="button" class="active" aria-pressed="true" data-v2-filter="all"><%= isFa ? 'همه' : 'All' %></button>
+    <% (listing.categoryFilter.categories || []).forEach(function(cat) { %>
+      <button type="button" aria-pressed="false" data-v2-filter="<%= cat.id %>"><%= cat.name %></button>
+    <% }); %>
+  </nav>
+<% } %>
+<% if (listing.cards && listing.cards.length > 0) { %>
+  <div class="v2-collection-items v2-view-<%= listing.listLayout %> v2-kind-<%= listing.kind %>" id="v2-collection-items" data-loading="<%= listing.loading %>" data-page-size="<%= listing.pageSize %>">
+    <% listing.cards.forEach(function(card) { %>
+      <a class="v2-item-card" data-v2-categories="<%= card.categoriesAttr || '' %>" data-v2-index="<%= card.index %>" href="<%= card.href %>">
+        <% if (card.image) { %>
+          <div class="v2-item-media">
+            <img src="<%= card.image.src %>" alt="<%= card.image.alt %>" loading="<%= card.eagerLoading ? 'eager' : 'lazy' %>"/>
+          </div>
+        <% } %>
+        <div class="v2-item-body">
+          <% if (card.title) { %><h2><%= card.title %></h2><% } %>
+          <% if (card.showExcerpt) { %><p><%= card.excerpt %></p><% } %>
+          <div class="v2-item-meta">
+            <% if (card.date) { %><time><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span><%= card.date %></span></time><% } else { %><span></span><% } %>
+            <span class="v2-item-cta"><span><%= isFa ? 'مشاهده' : 'Read more' %></span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          </div>
+        </div>
+      </a>
+    <% }); %>
+  </div>
+  <% if (listing.showPagination && listing.pagination) { %>
+    <nav class="v2-pagination" aria-label="<%= isFa ? 'صفحه‌های مجموعه' : 'Collection pages' %>">
+      <% if (listing.pagination.hasPrev) { %><a rel="prev" href="<%= listing.pagination.prevHref %>"><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span><%= isFa ? 'صفحهٔ قبل' : 'Previous' %></span></a><% } %>
+      <span><%= isFa ? `صفحهٔ ${listing.pagination.pageFa} از ${listing.pagination.totalPagesFa}` : `Page ${listing.pagination.page} of ${listing.pagination.totalPages}` %></span>
+      <% if (listing.pagination.hasNext) { %><a rel="next" href="<%= listing.pagination.nextHref %>"><span><%= isFa ? 'صفحهٔ بعد' : 'Next' %></span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a><% } %>
+    </nav>
+  <% } %>
+  <% if (listing.showMore) { %>
+    <button class="v2-show-more" type="button"><span><%= isFa ? 'نمایش موارد بیشتر' : 'Show more' %></span><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+  <% } %>
+<% } else { %>
+  <p class="muted"><%= isFa ? 'هنوز موردی برای نمایش نیست.' : 'No items to display yet.' %></p>
+<% } %>
+<% } %>
+<script>
+  (function () {
+    var list = document.querySelector('#v2-collection-items');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#v2-collection-items [data-v2-index]'));
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-v2-filter]'));
+    var showMoreButton = document.querySelector('.v2-show-more');
+    if (list) {
+      var loading = list.dataset.loading;
+      var pageSize = Number(list.dataset.pageSize || '12');
+      var visible = pageSize;
+      var filter = 'all';
+      var render = function () {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var tags = card.dataset.v2Categories ? card.dataset.v2Categories.split('|') : [];
+          var matches = filter === 'all' || tags.indexOf(filter) !== -1;
+          var withinRange = loading !== 'show-more' || shown < visible;
+          card.hidden = !matches || !withinRange;
+          if (matches) shown += 1;
+        });
+        if (showMoreButton) {
+          showMoreButton.hidden = cards.filter(function (card) { return !card.hidden; }).length >= shown;
+        }
+      };
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          filter = button.dataset.v2Filter || 'all';
+          visible = pageSize;
+          filterButtons.forEach(function (option) {
+            var selected = option === button;
+            option.classList.toggle('active', selected);
+            option.setAttribute('aria-pressed', String(selected));
+          });
+          render();
+        });
+      });
+      if (showMoreButton) {
+        showMoreButton.addEventListener('click', function () { visible += pageSize; render(); });
+      }
+      render();
+    }
+  })();
+</script>

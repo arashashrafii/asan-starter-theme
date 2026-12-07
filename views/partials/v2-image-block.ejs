@@ -1,0 +1,6 @@
+<% if (block && block.media) { %>
+<figure class="v2-page-image v2-image-align-<%= block.align %> v2-image-size-<%= block.size %>">
+  <img src="<%= block.media.src %>" alt="<%= block.media.alt %>"/>
+  <% if (block.media.title) { %><figcaption><%= block.media.title %></figcaption><% } %>
+</figure>
+<% } %>

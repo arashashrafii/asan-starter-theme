@@ -1,0 +1,52 @@
+<%
+const firstPage = (studio.nav && studio.nav.pages && studio.nav.pages.length > 0) ? studio.nav.pages[0] : null;
+const col = route.fallbackCollection;
+const featuredCard = (col && col.cards && col.cards.length > 0) ? col.cards[0] : null;
+const heroImgSrc = (studio.site.name === "AsanStarter" || !featuredCard || !featuredCard.image)
+  ? "/images/sample-hero.jpg"
+  : featuredCard.image.src;
+const heroImgAlt = (studio.site.name === "AsanStarter" || !featuredCard || !featuredCard.image)
+  ? (isFa ? "نمای استودیوی مینیمال AsanStarter" : "Minimal sunlit studio showcase")
+  : featuredCard.image.alt;
+%>
+<% if (route.hasHomePage) { %>
+  <section class="hero">
+    <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span><%= studio.site.name %></span></span>
+    <h1><%= route.heroTitle %></h1>
+    <% if (route.hasManualDescription) { %>
+      <p><%= route.manualDescription %></p>
+    <% } %>
+  </section>
+  <%- include('partials/v2-page-blocks', { blocks: route.blocks || [], isFa }) %>
+<% } else { %>
+  <section class="hero hero-split">
+    <div class="hero-content">
+      <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span><%= studio.site.name %></span></span>
+      <h1><%= route.heroTitle %></h1>
+      <% if (studio.site.tagline) { %>
+        <p class="hero-lead"><%= studio.site.tagline %></p>
+      <% } %>
+      <div class="hero-actions">
+        <% if (col && col.hasCollection) { %>
+          <a class="btn-primary" href="/<%= col.collectionSlug %>/">
+            <span><%= isFa ? 'مشاهدهٔ نمونه‌ها' : 'Explore Projects' %></span>
+            <svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        <% } %>
+        <% if (firstPage) { %>
+          <a class="btn-secondary" href="/<%= firstPage.slug %>/"><%= firstPage.title %></a>
+        <% } %>
+      </div>
+    </div>
+    <figure class="hero-frame">
+      <img src="<%= heroImgSrc %>" alt="<%= heroImgAlt %>"/>
+      <figcaption class="hero-frame-caption">
+        <strong><%= featuredCard ? featuredCard.title : studio.site.name %></strong>
+        <span><%= studio.year %></span>
+      </figcaption>
+    </figure>
+  </section>
+  <% if (col) { %>
+    <%- include('partials/v2-collection-view', { view: col, isFa }) %>
+  <% } %>
+<% } %>

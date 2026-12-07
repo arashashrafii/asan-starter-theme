@@ -1,0 +1,358 @@
+{
+  "site": {
+    "name": "AsanStarter",
+    "tagline": "نقطهٔ شروع استاندارد برای ساخت وب‌سایت و قالب‌های جدید در Asan Studio",
+    "email": "hello@asanstarter.example",
+    "phone": "۰۲۱-۰۰۰۰۰۰۰۰",
+    "language": "fa",
+    "direction": "rtl",
+    "logo": "/images/logo.svg",
+    "favicon": "/favicon.svg"
+  },
+  "tokens": {
+    "background": "#f5f2eb",
+    "foreground": "#272b27",
+    "accent": "#9b4937"
+  },
+  "year": 1405,
+  "nav": {
+    "homeTitle": "خانه",
+    "pages": [
+      {
+        "slug": "fa/about",
+        "title": "درباره"
+      },
+      {
+        "slug": "fa/projects",
+        "title": "نمونه‌ها"
+      },
+      {
+        "slug": "fa/contact",
+        "title": "تماس"
+      }
+    ]
+  },
+  "routes": {
+    "/": {
+      "title": "AsanStarter",
+      "description": "نقطهٔ شروع استاندارد برای ساخت وب‌سایت و قالب‌های جدید در Asan Studio",
+      "hasHomePage": false,
+      "heroTitle": "قالب پیش‌فرض و Starter رسمی برای راه‌اندازی سریع سایت",
+      "fallbackCollection": {
+        "type": "collectionView",
+        "hasCollection": true,
+        "collectionName": "نمونه پروژه‌ها",
+        "collectionSlug": "fa/projects",
+        "listLayout": "grid",
+        "kind": "content",
+        "cards": [
+          {
+            "index": 0,
+            "title": "معرفی ساختار صفحه",
+            "date": "۱۴۰۵",
+            "excerpt": "نمونهٔ چیدمان محتوای متنی، تصویر شاخص و نمایش دسته‌بندی‌ها.",
+            "showExcerpt": true,
+            "href": "/fa/projects/page-structure/",
+            "image": {
+              "src": "/images/sample-1.jpg",
+              "alt": "نمونهٔ اول — معرفی ساختار صفحه"
+            }
+          },
+          {
+            "index": 1,
+            "title": "نمایش مجموعه و فیلترها",
+            "date": "۱۴۰۵",
+            "excerpt": "چیدمان شبکه‌ای و لیستی با پشتیبانی از فیلتر دسته و صفحه‌بندی.",
+            "showExcerpt": true,
+            "href": "/fa/projects/collection-layout/",
+            "image": {
+              "src": "/images/sample-2.jpg",
+              "alt": "نمونهٔ دوم — نمایش مجموعه و فیلترها"
+            }
+          },
+          {
+            "index": 2,
+            "title": "اجرای کاملاً آفلاین",
+            "date": "۱۴۰۵",
+            "excerpt": "بسته‌بندی فونت‌های فارسی، آیکون سایت و تصاویر نمونه بدون وابستگی به CDN.",
+            "showExcerpt": true,
+            "href": "/fa/projects/offline-assets/",
+            "image": {
+              "src": "/images/sample-3.jpg",
+              "alt": "نمونهٔ سوم — اجرای کاملاً آفلاین"
+            }
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "title": "درباره",
+      "description": "معرفی قالب AsanStarter و امکانات پایه برای شروع یک سایت تازه",
+      "pageTitle": "دربارهٔ این سایت نمونه",
+      "hasManualDescription": true,
+      "manualDescription": "این صفحه برای آشنایی با بلوک‌های متنی، تصویر تمام‌عرض و چیدمان گالری در قالب پیش‌فرض AsanStarter آماده شده است.",
+      "blocks": [
+        {
+          "type": "image",
+          "align": "center",
+          "size": "medium",
+          "media": {
+            "src": "/images/sample-hero.jpg",
+            "alt": "نمای کلی چیدمان استاندارد AsanStarter",
+            "title": "تصویر نمونهٔ آفلاین — آمادهٔ جایگزینی با تصاویر سایت شما"
+          }
+        },
+        {
+          "type": "richText",
+          "document": {
+            "blocks": [
+              {
+                "type": "heading",
+                "level": 2,
+                "align": "start",
+                "size": "normal",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "سازگار با قرارداد نسخهٔ ۱",
+                    "size": "normal"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "align": "start",
+                "size": "normal",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "AsanStarter v1.0.0 تمام بخش‌های قرارداد ",
+                    "size": "normal"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Studio Theme Contract v1",
+                    "size": "normal",
+                    "isBold": true
+                  },
+                  {
+                    "type": "text",
+                    "text": " را پشتیبانی می‌کند: صفحه‌ها، مجموعه‌ها، آیتم‌ها، نام و لوگوی سایت، آیکون مرورگر و توکن‌های رنگ.",
+                    "size": "normal"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "/contact/": {
+      "title": "تماس",
+      "description": "صفحهٔ نمونهٔ اطلاعات تماس و راه‌های ارتباطی",
+      "pageTitle": "تماس",
+      "hasManualDescription": true,
+      "manualDescription": "این صفحه می‌تواند نقطهٔ شروع بخش تماس با ما در سایت تازهٔ شما باشد.",
+      "blocks": [
+        {
+          "type": "richText",
+          "document": {
+            "blocks": [
+              {
+                "type": "paragraph",
+                "align": "start",
+                "size": "normal",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "برای ارتباط می‌توانید از نشانی ایمیل ",
+                    "size": "normal"
+                  },
+                  {
+                    "type": "text",
+                    "text": "hello@asanstarter.example",
+                    "size": "normal",
+                    "isBold": true
+                  },
+                  {
+                    "type": "text",
+                    "text": " یا شمارهٔ ثبت‌شده در پاورقی استفاده کنید.",
+                    "size": "normal"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "/projects/": {
+      "title": "نمونه‌ها",
+      "description": "مجموعهٔ نمونه برای معرفی قابلیت‌های قالب AsanStarter",
+      "isMissingProjectsFallback": false,
+      "eyebrow": "COLLECTION",
+      "heading": "نمونه پروژه‌ها",
+      "listing": {
+        "kind": "content",
+        "listLayout": "grid",
+        "loading": "show-more",
+        "pageSize": 6,
+        "showMore": false,
+        "showPagination": false,
+        "categoryFilter": {
+          "ariaLabel": "فیلتر دسته‌بندی نمونه‌ها",
+          "categories": [
+            {
+              "id": "layout",
+              "name": "چیدمان"
+            },
+            {
+              "id": "tokens",
+              "name": "توکن و تایپوگرافی"
+            }
+          ]
+        },
+        "cards": [
+          {
+            "index": 0,
+            "title": "معرفی ساختار صفحه",
+            "date": "۱۴۰۵",
+            "excerpt": "نمونهٔ چیدمان محتوای متنی، تصویر شاخص و نمایش دسته‌بندی‌ها.",
+            "showExcerpt": true,
+            "href": "/fa/projects/page-structure/",
+            "image": {
+              "src": "/images/sample-1.jpg",
+              "alt": "نمونهٔ اول — معرفی ساختار صفحه"
+            },
+            "eagerLoading": true,
+            "categoriesAttr": "layout"
+          },
+          {
+            "index": 1,
+            "title": "نمایش مجموعه و فیلترها",
+            "date": "۱۴۰۵",
+            "excerpt": "چیدمان شبکه‌ای و لیستی با پشتیبانی از فیلتر دسته و صفحه‌بندی.",
+            "showExcerpt": true,
+            "href": "/fa/projects/collection-layout/",
+            "image": {
+              "src": "/images/sample-2.jpg",
+              "alt": "نمونهٔ دوم — نمایش مجموعه و فیلترها"
+            },
+            "eagerLoading": true,
+            "categoriesAttr": "layout|tokens"
+          },
+          {
+            "index": 2,
+            "title": "اجرای کاملاً آفلاین",
+            "date": "۱۴۰۵",
+            "excerpt": "بسته‌بندی فونت‌های فارسی، آیکون سایت و تصاویر نمونه بدون وابستگی به CDN.",
+            "showExcerpt": true,
+            "href": "/fa/projects/offline-assets/",
+            "image": {
+              "src": "/images/sample-3.jpg",
+              "alt": "نمونهٔ سوم — اجرای کاملاً آفلاین"
+            },
+            "eagerLoading": false,
+            "categoriesAttr": "tokens"
+          }
+        ]
+      }
+    },
+    "/projects/page-structure/": {
+      "title": "معرفی ساختار صفحه",
+      "description": "نمونهٔ چیدمان محتوای متنی، تصویر شاخص و نمایش دسته‌بندی‌ها.",
+      "eyebrow": "نمونه پروژه‌ها",
+      "showH1": true,
+      "heading": "معرفی ساختار صفحه",
+      "isGallery": false,
+      "coverImage": {
+        "src": "/images/sample-1.jpg",
+        "alt": "نمونهٔ اول — معرفی ساختار صفحه"
+      },
+      "manualDescription": "نمونهٔ چیدمان محتوای متنی، تصویر شاخص و نمایش دسته‌بندی‌ها.",
+      "fields": [
+        {
+          "kind": "category",
+          "joinedNames": "چیدمان"
+        },
+        {
+          "kind": "date",
+          "value": "۱۴۰۵"
+        },
+        {
+          "kind": "plain",
+          "value": "این آیتم نشان می‌دهد عنوان، توضیح کوتاه، تصویر جلد، دسته‌بندی و متن تفصیلی چگونه بر پایهٔ قرارداد Asan Studio نمایش داده می‌شوند."
+        },
+        {
+          "kind": "link",
+          "href": "/fa/projects/",
+          "label": "بازگشت به فهرست نمونه‌ها"
+        }
+      ]
+    },
+    "/projects/collection-layout/": {
+      "title": "نمایش مجموعه و فیلترها",
+      "description": "چیدمان شبکه‌ای و لیستی با پشتیبانی از فیلتر دسته و صفحه‌بندی.",
+      "eyebrow": "نمونه پروژه‌ها",
+      "showH1": true,
+      "heading": "نمایش مجموعه و فیلترها",
+      "isGallery": false,
+      "coverImage": {
+        "src": "/images/sample-2.jpg",
+        "alt": "نمونهٔ دوم — نمایش مجموعه و فیلترها"
+      },
+      "manualDescription": "چیدمان شبکه‌ای و لیستی با پشتیبانی از فیلتر دسته و صفحه‌بندی.",
+      "fields": [
+        {
+          "kind": "category",
+          "joinedNames": "چیدمان · توکن و تایپوگرافی"
+        },
+        {
+          "kind": "date",
+          "value": "۱۴۰۵"
+        },
+        {
+          "kind": "plain",
+          "value": "تمام چیدمان‌های شبکه، فهرست و ماسونری بدون تغییر کد قالب و تنها از طریق تنظیمات مجموعه قابل انتخاب هستند."
+        },
+        {
+          "kind": "link",
+          "href": "/fa/projects/",
+          "label": "بازگشت به فهرست نمونه‌ها"
+        }
+      ]
+    },
+    "/projects/offline-assets/": {
+      "title": "اجرای کاملاً آفلاین",
+      "description": "بسته‌بندی فونت‌های فارسی، آیکون سایت و تصاویر نمونه بدون وابستگی به CDN.",
+      "eyebrow": "نمونه پروژه‌ها",
+      "showH1": true,
+      "heading": "اجرای کاملاً آفلاین",
+      "isGallery": false,
+      "coverImage": {
+        "src": "/images/sample-3.jpg",
+        "alt": "نمونهٔ سوم — اجرای کاملاً آفلاین"
+      },
+      "manualDescription": "بسته‌بندی فونت‌های فارسی، آیکون سایت و تصاویر نمونه بدون وابستگی به CDN.",
+      "fields": [
+        {
+          "kind": "category",
+          "joinedNames": "توکن و تایپوگرافی"
+        },
+        {
+          "kind": "date",
+          "value": "۱۴۰۵"
+        },
+        {
+          "kind": "plain",
+          "value": "فونت‌های Noto Sans Arabic و Noto Naskh Arabic همراه فایل‌های SVG و پیش‌نمایش درون بستهٔ قالب قرار دارند تا در پیش‌نمایش محلی و خروجی ZIP نیازی به اینترنت نباشد."
+        },
+        {
+          "kind": "link",
+          "href": "/fa/projects/",
+          "label": "بازگشت به فهرست نمونه‌ها"
+        }
+      ]
+    }
+  }
+}

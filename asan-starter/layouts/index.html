@@ -1,0 +1,73 @@
+{{- define "main" -}}
+{{- $studio := partialCached "studio-data.html" . -}}
+{{- $isFa := eq ($studio.site.language | default "en") "fa" -}}
+{{- $routeKey := .Params.routeKey | default "/" -}}
+{{- $route := dict -}}
+{{- if $studio.routes -}}
+  {{- $found := index $studio.routes $routeKey -}}
+  {{- if $found -}}{{- $route = $found -}}{{- end -}}
+{{- end -}}
+{{- if $route -}}
+  {{- if $route.hasHomePage -}}
+    <section class="hero">
+      <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>{{ $studio.site.name }}</span></span>
+      <h1>{{ $route.heroTitle }}</h1>
+      {{- if $route.hasManualDescription -}}
+        <p>{{ $route.manualDescription }}</p>
+      {{- end -}}
+    </section>
+    {{- partial "v2-page-blocks.html" $route.blocks -}}
+  {{- else -}}
+    {{- $col := $route.fallbackCollection -}}
+    {{- $firstPage := false -}}
+    {{- if and $studio.nav $studio.nav.pages (gt (len $studio.nav.pages) 0) -}}
+      {{- $firstPage = index $studio.nav.pages 0 -}}
+    {{- end -}}
+    {{- $featuredCard := false -}}
+    {{- if and $col $col.cards (gt (len $col.cards) 0) -}}
+      {{- $featuredCard = index $col.cards 0 -}}
+    {{- end -}}
+    {{- $heroImgSrc := "/images/sample-hero.jpg" -}}
+    {{- $heroImgAlt := cond $isFa "نمای استودیوی مینیمال AsanStarter" "Minimal sunlit studio showcase" -}}
+    {{- if and (ne $studio.site.name "AsanStarter") $featuredCard $featuredCard.image -}}
+      {{- $heroImgSrc = $featuredCard.image.src -}}
+      {{- $heroImgAlt = $featuredCard.image.alt -}}
+    {{- end -}}
+    <section class="hero hero-split">
+      <div class="hero-content">
+        <span class="eyebrow"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>{{ $studio.site.name }}</span></span>
+        <h1>{{ $route.heroTitle }}</h1>
+        {{- with $studio.site.tagline -}}<p class="hero-lead">{{ . }}</p>{{- end -}}
+        <div class="hero-actions">
+          {{- if and $col $col.hasCollection -}}
+            <a class="btn-primary" href="/{{ $col.collectionSlug }}/">
+              <span>{{ if $isFa }}مشاهدهٔ نمونه‌ها{{ else }}Explore Projects{{ end }}</span>
+              <svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          {{- end -}}
+          {{- if $firstPage -}}
+            <a class="btn-secondary" href="/{{ $firstPage.slug }}/">{{ $firstPage.title }}</a>
+          {{- end -}}
+        </div>
+      </div>
+      <figure class="hero-frame">
+        <img src="{{ $heroImgSrc }}" alt="{{ $heroImgAlt }}"/>
+        <figcaption class="hero-frame-caption">
+          <strong>{{ if $featuredCard }}{{ $featuredCard.title }}{{ else }}{{ $studio.site.name }}{{ end }}</strong>
+          <span>{{ $studio.year }}</span>
+        </figcaption>
+      </figure>
+    </section>
+    {{- if $col -}}
+      {{- partial "v2-collection-view.html" $col -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  <section class="hero">
+    <span class="eyebrow">{{ .Site.Title }}</span>
+    <h1>{{ .Title | default .Site.Title }}</h1>
+    {{- with .Description -}}<p>{{ . }}</p>{{- end -}}
+  </section>
+  <div class="prose">{{ .Content }}</div>
+{{- end -}}
+{{- end -}}

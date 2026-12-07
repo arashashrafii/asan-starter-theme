@@ -1,0 +1,6 @@
+{
+  "baseURL": "/",
+  "title": "AsanStarter",
+  "disableKinds": ["taxonomy", "term", "RSS", "sitemap", "404"],
+  "enableRobotsTXT": false
+}

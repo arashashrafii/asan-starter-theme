@@ -1,0 +1,8 @@
+<% const classes = `v2-rich-block v2-align-${block.align || 'start'} v2-size-${block.size || 'normal'}`; %>
+<% if (block.type === 'heading') { %>
+  <% if (Number(block.level) === 2) { %><h2 class="<%= classes %>"><% (block.children || []).forEach(function(node) { %><%- include('v2-inline-node', { node }) %><% }); %></h2>
+  <% } else if (Number(block.level) === 3) { %><h3 class="<%= classes %>"><% (block.children || []).forEach(function(node) { %><%- include('v2-inline-node', { node }) %><% }); %></h3>
+  <% } else { %><h4 class="<%= classes %>"><% (block.children || []).forEach(function(node) { %><%- include('v2-inline-node', { node }) %><% }); %></h4>
+  <% } %>
+<% } else { %><p class="<%= classes %>"><% (block.children || []).forEach(function(node) { %><%- include('v2-inline-node', { node }) %><% }); %></p>
+<% } %>

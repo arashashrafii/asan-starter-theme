@@ -1,0 +1,25 @@
+{
+  "id": "asan-starter",
+  "name": "AsanStarter",
+  "version": "1.0.0",
+  "studioContractVersion": "1",
+  "category": "starter",
+  "categories": ["starter", "portfolio"],
+  "languages": ["en", "fa"],
+  "supportsDarkMode": true,
+  "description": "Official bilingual (English/Persian) Starter & default Hugo theme for Asan Studio with light/dark modes and offline assets",
+  "preview": "preview.png",
+  "tokens": {
+    "background": "#f5f2eb",
+    "foreground": "#272b27",
+    "accent": "#9b4937"
+  },
+  "darkTokens": {
+    "background": "#171917",
+    "foreground": "#ede9e0",
+    "accent": "#d4745e"
+  },
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Arash Ashrafi",
+  "repository": "https://github.com/arashashrafii/asan-theme-atelier"
+}

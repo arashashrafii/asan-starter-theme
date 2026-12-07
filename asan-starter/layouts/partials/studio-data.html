@@ -1,0 +1,16 @@
+{{- $sampleLang := "" -}}
+{{- with .Site.Params.studioSampleLang -}}
+  {{- $sampleLang = . -}}
+{{- end -}}
+{{- $res := "" -}}
+{{- if eq $sampleLang "fa" -}}
+  {{- $res = resources.Get "studio.fa.json" -}}
+{{- end -}}
+{{- if not $res -}}
+  {{- $res = resources.Get "studio.json" -}}
+{{- end -}}
+{{- if $res -}}
+  {{- return ($res | transform.Unmarshal) -}}
+{{- else -}}
+  {{- return dict -}}
+{{- end -}}
