@@ -12,10 +12,15 @@ const rootDir = fs.existsSync(path.join(__dirname, "views"))
   : path.resolve(__dirname, "..");
 
 const viewsDir = path.join(rootDir, "views");
+const staticDir = path.join(rootDir, "static");
 const publicDir = path.join(rootDir, "public");
 
 const app = express();
+app.use(express.static(staticDir));
 app.use(express.static(publicDir));
+app.get("/preview.png", (_req: Request, res: Response) => {
+  res.sendFile(path.join(rootDir, "preview.png"));
+});
 
 function resolveTemplateName(routeKey: string, route: RouteData): string {
   if (routeKey === "/") return "index";

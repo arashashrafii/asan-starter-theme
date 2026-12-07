@@ -153,12 +153,12 @@ export interface StudioData {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const projectRoot = fs.existsSync(path.join(__dirname, "..", "asan-starter"))
+const projectRoot = fs.existsSync(path.join(__dirname, "..", "assets", "studio.json"))
   ? path.resolve(__dirname, "..")
   : path.resolve(__dirname, "..", "..");
 
 function loadStudioJson(filename: string): StudioData {
-  const filePath = path.join(projectRoot, "asan-starter", "assets", filename);
+  const filePath = path.join(projectRoot, "assets", filename);
   return JSON.parse(fs.readFileSync(filePath, "utf-8")) as StudioData;
 }
 
