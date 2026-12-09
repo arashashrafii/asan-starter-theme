@@ -24,11 +24,12 @@ jobs:
         with:
           hugo-version: 'latest'
           extended: true
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v4
       - name: Build
         run: |
-          hugo -s exampleSite --themesDir ../.. --theme asan-starter --baseURL "https://arashashrafii.github.io/asan-starter-theme/"
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
+          hugo -s exampleSite --themesDir ../.. --theme asan-starter --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
