@@ -18,10 +18,10 @@
 {{- if .cards -}}
   <div class="v2-collection-items v2-view-{{ .listLayout }} v2-kind-{{ .kind }}" id="v2-collection-items" data-loading="{{ .loading }}" data-page-size="{{ .pageSize }}">
     {{- range .cards -}}
-      <a class="v2-item-card" data-v2-categories="{{ .categoriesAttr }}" data-v2-index="{{ .index }}" href="{{ .href }}">
+      <a class="v2-item-card" data-v2-categories="{{ .categoriesAttr }}" data-v2-index="{{ .index }}" href="{{ partial "resolve-url.html" .href }}">
         {{- if .image -}}
           <div class="v2-item-media">
-            <img src="{{ .image.src }}" alt="{{ .image.alt }}" loading="{{ if .eagerLoading }}eager{{ else }}lazy{{ end }}"/>
+            <img src="{{ partial "resolve-url.html" .image.src }}" alt="{{ .image.alt }}" loading="{{ if .eagerLoading }}eager{{ else }}lazy{{ end }}"/>
           </div>
         {{- end -}}
         <div class="v2-item-body">
@@ -37,9 +37,9 @@
   </div>
   {{- if .showPagination -}}
     <nav class="v2-pagination" aria-label="{{ if $isFa }}صفحه‌های مجموعه{{ else }}Collection pages{{ end }}">
-      {{- if .pagination.hasPrev -}}<a rel="prev" href="{{ .pagination.prevHref }}"><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>{{ if $isFa }}صفحهٔ قبل{{ else }}Previous{{ end }}</span></a>{{- end -}}
+      {{- if .pagination.hasPrev -}}<a rel="prev" href="{{ partial "resolve-url.html" .pagination.prevHref }}"><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span>{{ if $isFa }}صفحهٔ قبل{{ else }}Previous{{ end }}</span></a>{{- end -}}
       <span>{{ if $isFa }}صفحهٔ {{ .pagination.pageFa }} از {{ .pagination.totalPagesFa }}{{ else }}Page {{ .pagination.page }} of {{ .pagination.totalPages }}{{ end }}</span>
-      {{- if .pagination.hasNext -}}<a rel="next" href="{{ .pagination.nextHref }}"><span>{{ if $isFa }}صفحهٔ بعد{{ else }}Next{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>{{- end -}}
+      {{- if .pagination.hasNext -}}<a rel="next" href="{{ partial "resolve-url.html" .pagination.nextHref }}"><span>{{ if $isFa }}صفحهٔ بعد{{ else }}Next{{ end }}</span><svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>{{- end -}}
     </nav>
   {{- end -}}
   {{- if .showMore -}}

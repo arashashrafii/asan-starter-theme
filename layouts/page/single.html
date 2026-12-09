@@ -3,6 +3,7 @@
 {{- $isFa := eq ($studio.site.language | default "en") "fa" -}}
 {{- $homeHref := "/" -}}
 {{- if eq .Site.Params.studioSampleLang "fa" -}}{{- $homeHref = "/fa/" -}}{{- end -}}
+{{- $homeHref = partial "resolve-url.html" $homeHref -}}
 {{- $homeTitle := cond $isFa "خانه" "Home" -}}
 {{- if and $studio.nav $studio.nav.homeTitle -}}{{- $homeTitle = $studio.nav.homeTitle -}}{{- end -}}
 {{- $route := index $studio.routes .Params.routeKey -}}

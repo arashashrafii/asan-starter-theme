@@ -1,5 +1,6 @@
 ---
-title: "نمایش مجموعه و فیلترها"
+title: "Collections & Filtering"
 type: "item"
 routeKey: "/projects/collection-layout/"
+url: "projects/collection-layout/"
 ---

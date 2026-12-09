@@ -1,5 +1,6 @@
 ---
-title: "نمونه پروژه‌ها"
+title: "Sample Projects"
 type: "collection"
 routeKey: "/projects/"
+url: "projects/"
 ---

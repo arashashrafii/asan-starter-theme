@@ -40,18 +40,18 @@
         {{- with $studio.site.tagline -}}<p class="hero-lead">{{ . }}</p>{{- end -}}
         <div class="hero-actions">
           {{- if and $col $col.hasCollection -}}
-            <a class="btn-primary" href="/{{ $col.collectionSlug }}/">
+            <a class="btn-primary" href="{{ partial "resolve-url.html" (printf "/%s/" $col.collectionSlug) }}">
               <span>{{ if $isFa }}مشاهدهٔ نمونه‌ها{{ else }}Explore Projects{{ end }}</span>
               <svg class="icon icon-sm icon-flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           {{- end -}}
           {{- if $firstPage -}}
-            <a class="btn-secondary" href="/{{ $firstPage.slug }}/">{{ $firstPage.title }}</a>
+            <a class="btn-secondary" href="{{ partial "resolve-url.html" (printf "/%s/" $firstPage.slug) }}">{{ $firstPage.title }}</a>
           {{- end -}}
         </div>
       </div>
       <figure class="hero-frame">
-        <img src="{{ $heroImgSrc }}" alt="{{ $heroImgAlt }}"/>
+        <img src="{{ partial "resolve-url.html" $heroImgSrc }}" alt="{{ $heroImgAlt }}"/>
         <figcaption class="hero-frame-caption">
           <strong>{{ if $featuredCard }}{{ $featuredCard.title }}{{ else }}{{ $studio.site.name }}{{ end }}</strong>
           <span>{{ $studio.year }}</span>

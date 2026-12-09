@@ -5,7 +5,7 @@
     <section class="gallery v2-page-gallery v2-gallery-{{ .layout }}">
       {{- range .images -}}
         <figure>
-          <img src="{{ .src }}" alt="{{ .alt }}"/>
+          <img src="{{ partial "resolve-url.html" .src }}" alt="{{ .alt }}"/>
           {{- with .title -}}<figcaption>{{ . }}</figcaption>{{- end -}}
         </figure>
       {{- end -}}
